@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+        'ayira_api' => [
+        'url' => env('AYIRA_API_URL', 'http://localhost:8000/api'),
+        'timeout' => env('AYIRA_API_TIMEOUT', 30),
+    ],
+
 ];
