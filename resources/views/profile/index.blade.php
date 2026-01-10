@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'AYIRA - Mon Profil')
+<link rel="stylesheet" href="{{ asset('css/profile-theme.css') }}">
+    
 
 @push('styles')
 <style>

@@ -1,0 +1,533 @@
+/* ========================================
+   AYIRA MUSEUM - THEME SUPPORT COMPLET
+   public/css/profile-theme.css
+   ✅ CORRECTION COMPLÈTE - Tous les textes deviennent NOIRS en mode clair
+   ======================================== */
+
+/* ==========================================
+   VARIABLES DE THÈME
+   ========================================== */
+
+/* Thème sombre (par défaut) */
+:root {
+    --profile-bg: #0a0a0a;
+    --profile-card-bg: rgba(26, 26, 26, 0.9);
+    --profile-card-border: rgba(243, 156, 18, 0.3);
+    --profile-text-primary: #ffffff;
+    --profile-text-secondary: rgba(255, 255, 255, 0.7);
+    --profile-text-muted: rgba(255, 255, 255, 0.5);
+    --profile-heading: #f39c12;
+    --profile-input-bg: rgba(26, 26, 26, 0.5);
+    --profile-input-border: rgba(243, 156, 18, 0.3);
+    --profile-input-text: #ffffff;
+    --profile-table-header-bg: rgba(255, 255, 255, 0.05);
+    --profile-table-border: rgba(255, 255, 255, 0.1);
+    --profile-table-hover: rgba(255, 255, 255, 0.02);
+    --profile-stat-bg: rgba(255, 255, 255, 0.02);
+    --profile-stat-border: rgba(255, 255, 255, 0.05);
+}
+
+/* Thème clair - FORCE TOUS LES TEXTES EN NOIR */
+body.light-theme {
+    --profile-bg: #f5f5f5;
+    --profile-card-bg: #ffffff;
+    --profile-card-border: rgba(243, 156, 18, 0.4);
+    --profile-text-primary: #1a1a1a;
+    --profile-text-secondary: #2c3e50;
+    --profile-text-muted: #555555;  /* Plus foncé pour meilleure visibilité */
+    --profile-heading: #d68910;
+    --profile-input-bg: #ffffff;
+    --profile-input-border: rgba(0, 0, 0, 0.2);
+    --profile-input-text: #1a1a1a;
+    --profile-table-header-bg: #f8f9fa;
+    --profile-table-border: rgba(0, 0, 0, 0.1);
+    --profile-table-hover: rgba(0, 0, 0, 0.03);
+    --profile-stat-bg: #f8f9fa;
+    --profile-stat-border: rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================
+   CORRECTION GLOBALE - FORCE TOUS LES TEXTES
+   ========================================== */
+
+/* ✅ FORCE TOUS LES PARAGRAPHES ET TEXTES */
+body.light-theme p,
+body.light-theme span,
+body.light-theme div,
+body.light-theme label,
+body.light-theme a:not(.btn):not(.nav-btn):not(.card-link):not(.view-link) {
+    color: var(--profile-text-secondary) !important;
+}
+
+/* ✅ FORCE LES TEXTES SPÉCIFIQUES QUI RESTENT BLANCS */
+body.light-theme .profile-container p,
+body.light-theme .coins-container p,
+body.light-theme .profile-container span,
+body.light-theme .coins-container span,
+body.light-theme .profile-container div:not(.card-value):not(.stat-number):not(.rank-number):not(.coins-value):not(.coins-amount):not(.stat-value):not(.gains-amount):not(.code-value) {
+    color: #2c3e50 !important;
+}
+
+/* ==========================================
+   CONTAINERS & LAYOUT
+   ========================================== */
+
+.profile-container,
+.coins-container {
+    background: var(--profile-bg);
+    color: var(--profile-text-primary);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.light-theme .profile-container,
+body.light-theme .coins-container {
+    background: #f5f5f5 !important;
+}
+
+.profile-title,
+.coins-title,
+.section-title,
+.stats-title,
+.orders-title,
+.rank-title {
+    color: var(--profile-heading) !important;
+    transition: color 0.3s ease;
+}
+
+/* ==========================================
+   CARDS
+   ========================================== */
+
+.profile-sidebar,
+.profile-main,
+.dashboard-card,
+.coins-card,
+.rank-section,
+.referral-section,
+.stats-section,
+.recent-orders,
+.profile-stats {
+    background: var(--profile-card-bg) !important;
+    border-color: var(--profile-card-border) !important;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+body.light-theme .profile-sidebar,
+body.light-theme .profile-main,
+body.light-theme .dashboard-card,
+body.light-theme .coins-card,
+body.light-theme .rank-section,
+body.light-theme .referral-section,
+body.light-theme .stats-section,
+body.light-theme .recent-orders {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-card:hover {
+    border-color: var(--ayira-orange) !important;
+}
+
+/* ==========================================
+   TEXT & TYPOGRAPHY - CORRECTIONS SPÉCIFIQUES
+   ========================================== */
+
+/* ✅ CORRECTION: Sous-titres et descriptions */
+body.light-theme .profile-container > p,
+body.light-theme .coins-header > p,
+body.light-theme [style*="text-align: center"] > p {
+    color: #2c3e50 !important;
+    font-weight: 600;
+}
+
+.profile-name,
+.card-title,
+.referral-name,
+.stat-label,
+.rank-label,
+.coins-label,
+.coins-subtext,
+.card-text,
+.profile-member-since,
+.referral-date,
+.info-label,
+.code-label {
+    color: var(--profile-text-secondary) !important;
+    transition: color 0.3s ease;
+}
+
+/* ✅ CORRECTION: Labels de formulaires */
+body.light-theme .info-label,
+body.light-theme .code-label,
+body.light-theme label {
+    color: #1a1a1a !important;
+    font-weight: 700 !important;
+}
+
+/* Texte très clair/atténué */
+.profile-member-since,
+.referral-date,
+.coins-subtext {
+    color: var(--profile-text-muted) !important;
+}
+
+body.light-theme .profile-member-since,
+body.light-theme .referral-date,
+body.light-theme .coins-subtext {
+    color: #555555 !important;
+    font-weight: 600;
+}
+
+/* Valeurs importantes (restent orange/gold) */
+.card-value,
+.coins-value,
+.stat-number,
+.rank-number,
+.coins-amount,
+.stat-value,
+.gains-amount,
+.code-value {
+    color: var(--gold) !important;
+}
+
+/* ==========================================
+   EMPTY STATES - CORRECTION CRITIQUE
+   ========================================== */
+
+/* ✅ CORRECTION: "AUCUNE COMMANDE" et messages vides */
+body.light-theme .empty-state,
+body.light-theme .empty-state h2,
+body.light-theme .empty-state h3,
+body.light-theme .empty-state p,
+body.light-theme [style*="text-align: center"] h2,
+body.light-theme [style*="text-align: center"] h3 {
+    color: #2c3e50 !important;
+    font-weight: 700 !important;
+}
+
+/* ✅ Textes de description dans les empty states */
+body.light-theme .empty-description,
+body.light-theme [style*="color: rgba(255, 255, 255, 0.6)"],
+body.light-theme [style*="color: rgba(255, 255, 255, 0.5)"],
+body.light-theme [style*="color: rgba(255, 255, 255, 0.7)"] {
+    color: #555555 !important;
+    font-weight: 600 !important;
+}
+
+/* ==========================================
+   INPUTS & FORMS
+   ========================================== */
+
+.info-value,
+.newsletter-input,
+body.light-theme input[type="text"],
+body.light-theme input[type="email"],
+body.light-theme input[type="password"],
+body.light-theme select,
+body.light-theme textarea {
+    background: var(--profile-input-bg) !important;
+    border-color: var(--profile-input-border) !important;
+    color: var(--profile-input-text) !important;
+    transition: all 0.3s ease;
+}
+
+/* ✅ CORRECTION: Texte dans les inputs en mode clair */
+body.light-theme .info-value,
+body.light-theme .newsletter-input,
+body.light-theme input[type="text"],
+body.light-theme input[type="email"],
+body.light-theme input[type="password"],
+body.light-theme select,
+body.light-theme textarea {
+    color: #1a1a1a !important;
+    font-weight: 600;
+}
+
+.info-value::placeholder,
+.newsletter-input::placeholder {
+    color: var(--profile-text-muted) !important;
+    opacity: 1;
+}
+
+body.light-theme .info-value::placeholder,
+body.light-theme .newsletter-input::placeholder,
+body.light-theme input::placeholder,
+body.light-theme textarea::placeholder {
+    color: #7f8c8d !important;
+    opacity: 1;
+}
+
+body.light-theme .info-value:focus,
+body.light-theme .newsletter-input:focus,
+body.light-theme input:focus,
+body.light-theme select:focus,
+body.light-theme textarea:focus {
+    box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.15);
+    border-color: #f39c12 !important;
+}
+
+/* ==========================================
+   TABLES
+   ========================================== */
+
+.orders-table th,
+.gains-table th {
+    background: var(--profile-table-header-bg) !important;
+    color: var(--profile-text-secondary) !important;
+    border-bottom-color: var(--profile-table-border) !important;
+    transition: all 0.3s ease;
+    font-weight: 700;
+}
+
+body.light-theme .orders-table th,
+body.light-theme .gains-table th {
+    color: #1a1a1a !important;
+    font-weight: 800;
+}
+
+.orders-table td,
+.gains-table td {
+    border-bottom-color: var(--profile-table-border) !important;
+    color: var(--profile-text-secondary) !important;
+    transition: all 0.3s ease;
+}
+
+body.light-theme .orders-table td,
+body.light-theme .gains-table td {
+    color: #2c3e50 !important;
+    font-weight: 600;
+}
+
+.orders-table tr:hover,
+.gains-table tr:hover {
+    background: var(--profile-table-hover) !important;
+}
+
+/* ==========================================
+   STATS & BOXES
+   ========================================== */
+
+.stat-box,
+.stat-item,
+.referral-item,
+.referral-code {
+    background: var(--profile-stat-bg) !important;
+    border-color: var(--profile-stat-border) !important;
+    transition: all 0.3s ease;
+}
+
+body.light-theme .stat-box,
+body.light-theme .referral-item {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.stat-item {
+    color: var(--profile-text-secondary) !important;
+}
+
+body.light-theme .stat-item,
+body.light-theme .stat-item span {
+    color: #2c3e50 !important;
+    font-weight: 600;
+}
+
+/* ==========================================
+   LINKS & NAVIGATION
+   ========================================== */
+
+.card-link,
+.view-link {
+    color: var(--ayira-orange) !important;
+    font-weight: 700;
+}
+
+.nav-btn {
+    background: var(--profile-stat-bg) !important;
+    border-color: var(--profile-card-border) !important;
+    color: var(--profile-text-secondary) !important;
+    transition: all 0.3s ease;
+}
+
+body.light-theme .nav-btn {
+    color: #2c3e50 !important;
+    font-weight: 700;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background: linear-gradient(135deg, var(--ayira-orange), var(--ayira-red)) !important;
+    border-color: transparent !important;
+    color: white !important;
+}
+
+body.light-theme .nav-btn:hover,
+body.light-theme .nav-btn.active {
+    box-shadow: 0 3px 10px rgba(243, 156, 18, 0.3);
+}
+
+/* ==========================================
+   BADGES & STATUS
+   ========================================== */
+
+.status-badge {
+    font-weight: 700;
+}
+
+.status-completed {
+    background: rgba(76, 175, 80, 0.2) !important;
+    color: #4caf50 !important;
+}
+
+body.light-theme .status-completed {
+    background: rgba(76, 175, 80, 0.15) !important;
+    color: #2e7d32 !important;
+}
+
+.status-pending {
+    background: rgba(255, 193, 7, 0.2) !important;
+    color: #fbc02d !important;
+}
+
+body.light-theme .status-pending {
+    background: rgba(255, 193, 7, 0.15) !important;
+    color: #f57f17 !important;
+}
+
+.status-cancelled {
+    background: rgba(211, 47, 47, 0.2) !important;
+    color: #d32f2f !important;
+}
+
+body.light-theme .status-cancelled {
+    background: rgba(211, 47, 47, 0.15) !important;
+    color: #c62828 !important;
+}
+
+.referral-reward {
+    background: rgba(76, 175, 80, 0.1) !important;
+    border-color: rgba(76, 175, 80, 0.3) !important;
+    color: #81c784 !important;
+}
+
+body.light-theme .referral-reward {
+    background: rgba(76, 175, 80, 0.15) !important;
+    border-color: rgba(76, 175, 80, 0.4) !important;
+    color: #2e7d32 !important;
+    font-weight: 700;
+}
+
+/* ==========================================
+   SPECIAL SECTIONS
+   ========================================== */
+
+.coins-section {
+    background: linear-gradient(135deg, rgba(243, 156, 18, 0.1), rgba(211, 47, 47, 0.1)) !important;
+    border-color: var(--gold) !important;
+}
+
+body.light-theme .coins-section {
+    background: linear-gradient(135deg, rgba(243, 156, 18, 0.08), rgba(211, 47, 47, 0.08)) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body.light-theme .coins-section p,
+body.light-theme .coins-section span:not(.coins-amount) {
+    color: #2c3e50 !important;
+    font-weight: 600;
+}
+
+/* ✅ Info boxes avec fond vert */
+body.light-theme div[style*="rgba(76, 175, 80, 0.1)"],
+body.light-theme div[style*="background: rgba(76, 175, 80"] {
+    background: rgba(76, 175, 80, 0.12) !important;
+    border-color: rgba(76, 175, 80, 0.4) !important;
+    color: #1b5e20 !important;
+}
+
+body.light-theme div[style*="rgba(76, 175, 80"] strong,
+body.light-theme div[style*="rgba(76, 175, 80"] i {
+    color: #1b5e20 !important;
+}
+
+/* ==========================================
+   SIDEBAR LINKS
+   ========================================== */
+
+.profile-sidebar a {
+    color: var(--ayira-orange) !important;
+    background: var(--profile-stat-bg);
+    transition: all 0.3s ease;
+}
+
+.profile-sidebar a:hover {
+    background: rgba(243, 156, 18, 0.1) !important;
+}
+
+body.light-theme .profile-sidebar a {
+    font-weight: 600;
+}
+
+body.light-theme .profile-sidebar a:hover {
+    background: rgba(243, 156, 18, 0.15) !important;
+}
+
+/* ==========================================
+   ICÔNES ET EMOJIS
+   ========================================== */
+
+body.light-theme .card-icon,
+body.light-theme .coins-icon {
+    opacity: 0.9;
+}
+
+/* ==========================================
+   CORRECTIONS POUR STYLES INLINE
+   ========================================== */
+
+/* ✅ Force les styles inline à être sombres en mode clair */
+body.light-theme [style*="color: rgba(255, 255, 255"],
+body.light-theme [style*="color:rgba(255,255,255"],
+body.light-theme [style*="color: white"],
+body.light-theme [style*="color:white"] {
+    color: #2c3e50 !important;
+}
+
+body.light-theme [style*="color: rgba(255, 255, 255, 0.6)"],
+body.light-theme [style*="color: rgba(255, 255, 255, 0.5)"],
+body.light-theme [style*="color: rgba(255, 255, 255, 0.7)"],
+body.light-theme [style*="color: rgba(255, 255, 255, 0.8)"] {
+    color: #555555 !important;
+    font-weight: 600 !important;
+}
+
+/* ==========================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================== */
+
+@media (max-width: 768px) {
+    body.light-theme .dashboard-card,
+    body.light-theme .stat-box {
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+}
+
+/* ==========================================
+   TRANSITIONS GLOBALES
+   ========================================== */
+
+.profile-container *,
+.coins-container * {
+    transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+/* ==========================================
+   PRINT STYLES
+   ========================================== */
+
+@media print {
+    body.light-theme .profile-sidebar,
+    body.light-theme .profile-main,
+    body.light-theme .dashboard-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+}

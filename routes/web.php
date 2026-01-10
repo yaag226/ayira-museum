@@ -126,25 +126,32 @@ Route::middleware('api.token')->prefix('profile')->name('profile.')->group(funct
 // ====================================================
 
 Route::middleware('api.token')->prefix('downloads')->name('downloads.')->group(function () {
-    // ✅ API AJAX: Vérifier les permissions
-    Route::get('/{artworkId}/check', [DownloadWebController::class, 'checkPermission'])
-        ->name('check');
     
-    // ✅ API AJAX: Obtenir les infos détaillées
-    Route::get('/{artworkId}/info', [DownloadWebController::class, 'getInfo'])
-        ->name('info');
+    // ✅ 1. Routes spécifiques EN PREMIER (file, zip, check, info)
     
-    // ✅ Télécharger tous les fichiers en ZIP
-    Route::get('/{artworkId}/zip', [DownloadWebController::class, 'downloadAll'])
+    // Télécharger un fichier spécifique
+    Route::get('{artworkId}/file/{fileName}', [DownloadWebController::class, 'downloadFile'])
+        ->name('file')
+        ->where('fileName', '.*'); // Accepte tous les caractères dans le nom de fichier
+    
+    // Télécharger tous les fichiers en ZIP
+    Route::get('{artworkId}/zip', [DownloadWebController::class, 'downloadAll'])
         ->name('zip');
     
-    // ✅ Télécharger un fichier spécifique
-    Route::get('/{artworkId}/file/{fileName}', [DownloadWebController::class, 'downloadFile'])
-        ->name('file');
+    // API AJAX: Vérifier les permissions
+    Route::get('{artworkId}/check', [DownloadWebController::class, 'checkPermission'])
+        ->name('check');
     
-    // ✅ Page de téléchargement (en dernier pour éviter les conflits)
-    Route::get('/{artworkId}', [DownloadWebController::class, 'show'])
-        ->name('show');
+    // API AJAX: Obtenir les infos détaillées
+    Route::get('{artworkId}/info', [DownloadWebController::class, 'getInfo'])
+        ->name('info');
+    
+    // ✅ 2. Route générale EN DERNIER (pour éviter les conflits)
+    
+    // Page de téléchargement
+    Route::get('{artworkId}', [DownloadWebController::class, 'show'])
+        ->name('show')
+        ->where('artworkId', '[0-9]+'); // Uniquement des chiffres
 });
 
 // ====================================================

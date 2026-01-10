@@ -287,7 +287,7 @@ class MarketplaceController extends Controller
     /**
      * ✅ HELPER: Normaliser les données complètes d'UN artwork
      */
-    protected function normalizeArtworkData($artwork)
+protected function normalizeArtworkData($artwork)
     {
         if (!is_array($artwork)) {
             return $artwork;
@@ -316,11 +316,18 @@ class MarketplaceController extends Controller
                                        (($artwork['is_unlimited'] ?? false) || ($artwork['stock'] ?? 0) > 0);
         }
 
-        // ✅ Normaliser les informations de l'artiste
+        // ✅ Normaliser les informations de l'artiste AVEC NATIONALITÉ
         if (isset($artwork['artist']) && is_array($artwork['artist'])) {
             $artwork['author_name'] = $artwork['artist']['name'] ?? $artwork['author_name'] ?? 'Artiste Anonyme';
             $artwork['author_bio'] = $artwork['artist']['bio'] ?? $artwork['author_bio'] ?? null;
-            $artwork['author_country'] = $artwork['artist']['country'] ?? $artwork['author_country'] ?? null;
+            
+            // ✅ CORRECTION: Récupérer la vraie nationalité
+            $artwork['author_country'] = $artwork['artist']['nationality'] ??  // PRIORITÉ 1
+                                        $artwork['artist']['pays'] ??          // PRIORITÉ 2
+                                        $artwork['artist']['country'] ??       // PRIORITÉ 3
+                                        $artwork['author_country'] ??          // PRIORITÉ 4
+                                        'Non spécifiée';                       // Par défaut
+            
             $artwork['author_photo'] = $artwork['artist']['photo_url'] ?? $artwork['artist']['photo'] ?? null;
         }
 

@@ -569,7 +569,7 @@
         <div class="nav-center">
             <a href="{{ route('metaverse') }}" class="metaverse-btn">
                 <i class="fas fa-cube"></i>
-                <span>LE MÉTAVERSE CULTUREL</span>
+                <span>LE MUSÉE VIRTUEL 3D</span>
             </a>
         </div>
 

@@ -9,23 +9,71 @@ use Illuminate\Support\Facades\Session;
 class AyiraApiService
 {
     protected $baseUrl;
+    protected $apiUrl;
     protected $token;
 
     public function __construct()
     {
-        $this->baseUrl = config('services.ayira_api.url', 'http://localhost:8000/api');
+        // ✅ URL de base (sans /api) pour les fichiers storage
+        $configUrl = config('services.ayira_api.url', 'http://localhost:8000/api');
         
-        // ✅ CORRECTION: Chercher le token dans plusieurs endroits
+        // Séparer l'URL de base et l'URL API
+        if (str_ends_with($configUrl, '/api')) {
+            $this->baseUrl = rtrim($configUrl, '/api');
+            $this->apiUrl = $configUrl;
+        } else {
+            $this->baseUrl = $configUrl;
+            $this->apiUrl = $configUrl . '/api';
+        }
+        
+        // ✅ Chercher le token
         $this->token = Session::get('api_token') ?? Session::get('auth_token');
         
         // Log pour debug
         if (config('app.debug')) {
             Log::debug('AyiraApiService Init', [
                 'base_url' => $this->baseUrl,
+                'api_url' => $this->apiUrl,
                 'has_token' => !empty($this->token),
                 'token_preview' => $this->token ? substr($this->token, 0, 20) . '...' : null
             ]);
         }
+    }
+
+    /**
+     * ✅ NOUVELLE MÉTHODE: Obtenir l'URL de base (pour les fichiers storage)
+     */
+    public function getBaseUrl()
+    {
+        return $this->baseUrl;
+    }
+
+    /**
+     * ✅ NOUVELLE MÉTHODE: Construire l'URL complète d'un fichier storage
+     */
+    public function buildStorageUrl($path)
+    {
+        if (empty($path)) {
+            return null;
+        }
+
+        // Si c'est déjà une URL complète
+        if (str_starts_with($path, 'http')) {
+            return $path;
+        }
+
+        // Si ça commence par storage/
+        if (str_starts_with($path, 'storage/')) {
+            return $this->baseUrl . '/' . $path;
+        }
+
+        // Si ça commence par /storage/
+        if (str_starts_with($path, '/storage/')) {
+            return $this->baseUrl . $path;
+        }
+
+        // Sinon, ajouter /storage/ devant
+        return $this->baseUrl . '/storage/' . ltrim($path, '/');
     }
 
     /**
@@ -37,13 +85,13 @@ class AyiraApiService
             Log::info('🔵 API GET Request', [
                 'endpoint' => $endpoint,
                 'params' => $params,
-                'full_url' => "{$this->baseUrl}/{$endpoint}",
+                'full_url' => "{$this->apiUrl}/{$endpoint}",
                 'has_token' => !empty($this->token)
             ]);
 
             $response = Http::withHeaders($this->getHeaders())
                 ->timeout(30)
-                ->get("{$this->baseUrl}/{$endpoint}", $params);
+                ->get("{$this->apiUrl}/{$endpoint}", $params);
 
             return $this->handleResponse($response, $endpoint);
         } catch (\Exception $e) {
@@ -65,13 +113,13 @@ class AyiraApiService
             Log::info('🟢 API POST Request', [
                 'endpoint' => $endpoint,
                 'data' => $data,
-                'full_url' => "{$this->baseUrl}/{$endpoint}",
+                'full_url' => "{$this->apiUrl}/{$endpoint}",
                 'has_token' => !empty($this->token)
             ]);
 
             $response = Http::withHeaders($this->getHeaders())
                 ->timeout(30)
-                ->post("{$this->baseUrl}/{$endpoint}", $data);
+                ->post("{$this->apiUrl}/{$endpoint}", $data);
 
             return $this->handleResponse($response, $endpoint);
         } catch (\Exception $e) {
@@ -94,12 +142,12 @@ class AyiraApiService
             Log::info('🟡 API PUT Request', [
                 'endpoint' => $endpoint,
                 'data' => $data,
-                'full_url' => "{$this->baseUrl}/{$endpoint}"
+                'full_url' => "{$this->apiUrl}/{$endpoint}"
             ]);
 
             $response = Http::withHeaders($this->getHeaders())
                 ->timeout(30)
-                ->put("{$this->baseUrl}/{$endpoint}", $data);
+                ->put("{$this->apiUrl}/{$endpoint}", $data);
 
             return $this->handleResponse($response, $endpoint);
         } catch (\Exception $e) {
@@ -119,12 +167,12 @@ class AyiraApiService
         try {
             Log::info('🔴 API DELETE Request', [
                 'endpoint' => $endpoint,
-                'full_url' => "{$this->baseUrl}/{$endpoint}"
+                'full_url' => "{$this->apiUrl}/{$endpoint}"
             ]);
 
             $response = Http::withHeaders($this->getHeaders())
                 ->timeout(30)
-                ->delete("{$this->baseUrl}/{$endpoint}");
+                ->delete("{$this->apiUrl}/{$endpoint}");
 
             return $this->handleResponse($response, $endpoint);
         } catch (\Exception $e) {
@@ -143,7 +191,7 @@ class AyiraApiService
     {
         $this->token = $token;
         Session::put('api_token', $token);
-        Session::put('auth_token', $token); // Backup
+        Session::put('auth_token', $token);
         
         Log::info('✅ Token Set', [
             'token_preview' => substr($token, 0, 20) . '...'
@@ -207,8 +255,6 @@ class AyiraApiService
 
     /**
      * Gérer la réponse de l'API
-     * 
-     * 🔧 FIX: Meilleure gestion des réponses JSON avec caractères parasites
      */
     protected function handleResponse($response, $endpoint = '')
     {
@@ -223,19 +269,15 @@ class AyiraApiService
         ]);
 
         if ($response->successful()) {
-            // 🔧 FIX CRITIQUE: Supprimer tous les caractères parasites avant le JSON
-            // Nettoyer le BOM UTF-8 et autres caractères invisibles
+            // Nettoyer les caractères parasites
             $body = preg_replace('/^[\x00-\x1F\x80-\xFF]+/', '', $body);
             
-            // Supprimer les caractères non-JSON au début
             while (!empty($body) && !in_array($body[0], ['{', '[', '"'])) {
                 $body = substr($body, 1);
             }
             
-            // Décoder le JSON nettoyé
             $json = json_decode($body, true);
             
-            // Vérifier si le décodage a réussi
             if (json_last_error() === JSON_ERROR_NONE) {
                 Log::info('✅ JSON Decoded Successfully', [
                     'has_success_field' => isset($json['success']),
@@ -245,7 +287,6 @@ class AyiraApiService
                 return $json;
             }
             
-            // Loguer l'erreur de parsing avec plus de détails
             Log::error('❌ JSON Parse Error', [
                 'error' => json_last_error_msg(),
                 'error_code' => json_last_error(),
@@ -260,14 +301,12 @@ class AyiraApiService
             ];
         }
 
-        // Gérer les erreurs HTTP
         Log::warning('⚠️ API Response Error', [
             'endpoint' => $endpoint,
             'status' => $statusCode,
             'body' => substr($body, 0, 500)
         ]);
 
-        // Essayer de décoder le message d'erreur
         $errorJson = json_decode($body, true);
         
         return [

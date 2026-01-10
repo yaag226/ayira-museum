@@ -53,7 +53,7 @@
                         </p>
                         
                         <a href="{{ route('metaverse') }}" class="cta-button">
-                            <span class="cta-icon">🚪</span>
+                
                             <span>ENTRER DANS LE MUSÉE</span>
                         </a>
                     </div>
@@ -150,12 +150,52 @@
                 
                 <div class="collections-grid">
                     @foreach($categories as $category)
+                    @php
+                        // 🖼️ Gestion de l'image de la catégorie
+                        $categoryImage = null;
+                        
+                        // Vérifier image_url en priorité
+                        if (!empty($category['image_url'])) {
+                            $categoryImage = $category['image_url'];
+                        }
+                        // Sinon vérifier image
+                        elseif (!empty($category['image'])) {
+                            // Si c'est une URL complète
+                            if (str_starts_with($category['image'], 'http://') || str_starts_with($category['image'], 'https://')) {
+                                $categoryImage = $category['image'];
+                            }
+                            // Si c'est un chemin relatif
+                            else {
+                                $categoryImage = asset('storage/' . $category['image']);
+                            }
+                        }
+                        
+                        // Image par défaut si rien n'est trouvé
+                        if (empty($categoryImage)) {
+                            // Images par défaut variées
+                            $defaultImages = [
+                                'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=800&q=80',
+                                'https://images.unsplash.com/photo-1523438097201-512ae7d59c44?w=800&q=80',
+                                'https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=800&q=80',
+                                'https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?w=800&q=80',
+                                'https://images.unsplash.com/photo-1549887534-1541e9326642?w=800&q=80',
+                            ];
+                            $categoryImage = $defaultImages[($category['id'] ?? 0) % count($defaultImages)];
+                        }
+                    @endphp
+                    
                     <div class="collection-card" data-scroll-animate onclick="window.location.href='{{ route('marketplace.category', $category['id']) }}'">
-                        <img src="{{ $category['image'] ?? 'https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=800&q=80' }}" 
+                        <img src="{{ $categoryImage }}" 
                              alt="{{ $category['name'] }}" 
-                             class="collection-image">
+                             class="collection-image"
+                             onerror="this.src='https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=800&q=80'">
                         <div class="collection-info">
-                            <h3 class="collection-title">{{ $category['name'] }}</h3>
+                            <h3 class="collection-title">
+                                @if(!empty($category['icon']))
+                                    <span style="margin-right: 0.5rem;">{{ $category['icon'] }}</span>
+                                @endif
+                                {{ $category['name'] }}
+                            </h3>
                             <p class="collection-description">
                                 {{ $category['active_artworks_count'] ?? 0 }} œuvre(s) disponible(s)
                             </p>

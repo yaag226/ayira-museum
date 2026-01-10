@@ -15,7 +15,7 @@
 
         <h2 style="font-family: 'Cinzel', serif; color: var(--ayira-orange); margin-bottom: 1.5rem;">Notre Histoire</h2>
         <p style="margin-bottom: 2rem; font-size: 1.1rem;">
-            Fondé en 2025, AYIRA s'est rapidement imposé comme la référence en matière de patrimoine culturel africain numérique. Avec plus de 5000 œuvres référencées et des partenariats avec 50 pays africains, nous continuons d'enrichir notre collection chaque jour.
+            Fondé en 2025, par Ibrah Jacob KONFE  founder of MossHigh Studios UI & UX | AR & VR | 3D and Virtual Xperience et Medaillé d’Or en Creation Numerique aux IX jeux de la Francophonie & Developper par YANKININ Abdoulaye Aliou Gande  Digital Engineering  Student | Game Developer, Mobile/Web Developer & VR, AYIRA veut etre la référence en matière de patrimoine culturel africain numérique. notre mission c'est de valoriser plus de 5000 œuvres référencées et avoir des partenariats avec 50 pays africains, tout en continuant d'enrichir notre collection chaque jour.
         </p>
 
         <h2 style="font-family: 'Cinzel', serif; color: var(--ayira-orange); margin-bottom: 1.5rem;">Nos Valeurs</h2>
@@ -36,7 +36,7 @@
 
         <div style="margin-top: 3rem; text-align: center;">
             <a href="{{ route('metaverse') }}" style="display: inline-block; background: linear-gradient(135deg, var(--ayira-orange), var(--ayira-red)); color: white; padding: 1rem 2.5rem; border-radius: 25px; text-decoration: none; font-size: 1.2rem; font-weight: 600;">
-                Découvrir le métaverse
+                Découvrir le Musée Virtuel 3D
             </a>
         </div>
     </div>
